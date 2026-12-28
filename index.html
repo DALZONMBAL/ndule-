@@ -223,36 +223,53 @@
 
   /* Mini-lecteur vidéo intégré : l'iframe reste dans son parent pour éviter
      de recharger YouTube lorsqu'on réduit le lecteur. */
+  /* En mode réduit, le conteneur du lecteur devient réellement une petite fenêtre.
+     Il ne recouvre plus toute la page : le catalogue reste visible et interactif. */
   #player-full.mini-video-mode{
-    transform:translateY(0);
-    background:transparent;
-    pointer-events:none;
-  }
-  #player-full.mini-video-mode .player-top{display:none;}
-  #player-full.mini-video-mode .player-body{
-    display:block;
-    flex:none;
-    padding:0;
-    text-align:left;
-  }
-  #player-full.mini-video-mode .player-body > :not(#player-video-wrap){
-    display:none !important;
-  }
-  #player-full.mini-video-mode #player-video-wrap{
-    display:block !important;
-    position:absolute;
+    position:fixed;
+    inset:auto;
     left:8px;
+    right:auto;
     bottom:136px;
     width:160px;
     height:90px;
+    z-index:120;
+    display:block;
+    overflow:hidden;
+    padding:0;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    transform:none;
+    pointer-events:auto;
+    box-shadow:0 8px 28px rgba(0,0,0,.45);
+  }
+  #player-full.mini-video-mode .player-top{display:none!important;}
+  #player-full.mini-video-mode .player-body{
+    display:block;
+    width:100%;
+    height:100%;
+    padding:0;
+    margin:0;
+    text-align:left;
+  }
+  #player-full.mini-video-mode .player-body > :not(#player-video-wrap){
+    display:none!important;
+  }
+  #player-full.mini-video-mode #player-video-wrap{
+    display:block!important;
+    position:relative;
+    inset:auto;
+    width:100%;
+    height:100%;
     max-width:none;
     aspect-ratio:auto;
     margin:0;
-    border-radius:12px;
+    border-radius:0;
     overflow:hidden;
-    z-index:101;
+    z-index:1;
     pointer-events:auto;
-    box-shadow:0 8px 28px rgba(0,0,0,.45);
+    box-shadow:none;
   }
   #player-full.mini-video-mode #player-video-wrap iframe{
     display:block;
@@ -261,7 +278,7 @@
     border:0;
   }
   @media (min-width:700px){
-    #player-full.mini-video-mode #player-video-wrap{
+    #player-full.mini-video-mode{
       left:246px;
       bottom:86px;
       width:200px;
