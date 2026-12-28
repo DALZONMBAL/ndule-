@@ -340,6 +340,12 @@ nav.bottom button.active svg{filter:drop-shadow(0 0 8px rgba(56,189,248,.45))}na
 @media(min-width:860px){body{padding-left:0!important;padding-bottom:100px!important}header{display:flex!important}main{min-height:calc(100vh - 190px);padding-top:30px!important}nav.bottom{bottom:18px}#mini-player{bottom:96px!important;left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 40px),660px)}#player-full.mini-video-mode #player-video-wrap{left:24px;bottom:110px}}
 @media(max-width:420px){nav.bottom{width:calc(100% - 14px);bottom:calc(7px + env(safe-area-inset-bottom));border-radius:20px!important}nav.bottom button{font-size:9px!important;min-width:0}nav.bottom svg{width:20px!important;height:20px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Correctif final : neutralise le fond plein écran forcé par le thème premium. */
+#player-full.mini-video-mode{background:transparent!important;}
+@media(min-width:860px){
+  #player-full.mini-video-mode #player-video-wrap{left:auto!important;bottom:auto!important;}
+}
 </style>
 </head>
 <body>
